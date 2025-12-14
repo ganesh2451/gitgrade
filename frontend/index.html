@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GitGrade</title>
+  <style>
+    body { font-family: Arial; padding: 40px; }
+    input { width: 400px; padding: 10px; }
+    button { padding: 10px; }
+    .card { margin-top: 20px; padding: 20px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+<h1>🚀 GitGrade – Repository Mirror</h1>
+
+<input id="repo" placeholder="Paste GitHub repo URL" />
+<button onclick="analyze()">Analyze</button>
+
+<div class="card" id="result"></div>
+
+<script>
+function analyze() {
+  const repo = document.getElementById("repo").value;
+  fetch(`http://127.0.0.1:8000/analyze?repo_url=${repo}`)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("result").innerHTML = `
+        <h3>Score: ${data.score} / 100</h3>
+        <p><b>Summary:</b> ${data.summary}</p>
+        <h4>Roadmap:</h4>
+        <ul>${data.roadmap.map(r => `<li>${r}</li>`).join("")}</ul>
+      `;
+    });
+}
+</script>
+
+</body>
+</html>

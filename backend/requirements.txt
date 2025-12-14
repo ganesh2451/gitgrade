@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+requests
+gitpython
+radon
+python-dotenv
+openai
